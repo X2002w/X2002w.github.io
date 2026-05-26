@@ -1,231 +1,245 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  
-  
-  <title>Archives: 2026/5 | Hexo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <meta name="author" content="liyan">
   <meta property="og:type" content="website">
-<meta property="og:title" content="Hexo">
-<meta property="og:url" content="http://example.com/archives/2026/05/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="John Doe">
-<meta name="twitter:card" content="summary">
+  <meta property="og:title" content="liyan">
+  <meta property="og:url" content="https://X2002w.github.io/archives/2026/05/index.html">
+  <meta property="og:site_name" content="liyan">
+  <title>归档 - liyan</title>
+  <link rel="shortcut icon" href="/favicon.png">
   
-    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-  
-<link rel="stylesheet" href="/css/style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafafa;
+      --text: #2c2c2c;
+      --text-muted: #888;
+      --accent: #0d6efd;
+      --card-bg: #fff;
+      --border: #e5e5e5;
+      --radius: 10px;
+      --code-bg: #f4f4f5;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-  
-    
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+    .site-header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner {
+      max-width: 820px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .site-name { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .site-name:hover { text-decoration: none; color: var(--accent); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--text-muted); font-size: 0.93rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
 
-  
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+    .site-main { flex: 1; }
+    .container { max-width: 820px; margin: 0 auto; padding: 40px 24px; }
 
+    .post-header { margin-bottom: 32px; }
+    .post-title { font-size: 1.8rem; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+    .post-meta { color: var(--text-muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .post-meta a { color: var(--text-muted); }
+    .post-body { font-size: 1rem; }
+    .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+      margin: 1.6em 0 0.6em; font-weight: 700; line-height: 1.3;
+    }
+    .post-body h1 { font-size: 1.6rem; }
+    .post-body h2 { font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    .post-body h3 { font-size: 1.15rem; }
+    .post-body p { margin: 0.8em 0; }
+    .post-body ul, .post-body ol { padding-left: 1.5em; margin: 0.6em 0; }
+    .post-body li { margin: 0.3em 0; }
+    .post-body img { max-width: 100%; border-radius: var(--radius); margin: 1em 0; }
+    .post-body blockquote {
+      border-left: 3px solid var(--accent); padding: 8px 16px;
+      margin: 1em 0; color: var(--text-muted); background: #f8f9fa;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .post-body blockquote p { margin: 0.3em 0; }
+    .post-body :not(pre) > code {
+      background: var(--code-bg); padding: 2px 6px; border-radius: 4px;
+      font-size: 0.9em; font-family: "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+    .post-body pre {
+      background: #1e1e2e; color: #cdd6f4;
+      padding: 20px 24px; border-radius: var(--radius);
+      overflow-x: auto; margin: 1em 0; line-height: 1.6;
+    }
+    .post-body pre code { background: none; padding: 0; color: inherit; font-size: 0.88rem; }
+    .post-body figure.highlight { margin: 1em 0; border-radius: var(--radius); overflow: hidden; background: #1e1e2e; }
+    .post-body figure.highlight table { width: 100%; border-collapse: collapse; }
+    .post-body figure.highlight .gutter {
+      background: rgba(255,255,255,0.05); color: #6c7086;
+      padding: 20px 12px; text-align: right; user-select: none;
+      width: 1%; vertical-align: top;
+    }
+    .post-body figure.highlight .code { padding: 20px 16px; vertical-align: top; }
+    .post-body figure.highlight pre { margin: 0; padding: 0; background: none; }
+    .post-body table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+    .post-body th, .post-body td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+    .post-body th { background: #f8f9fa; font-weight: 600; }
+    .post-body hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+
+    .post-footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .post-tags .tag-label { color: var(--text-muted); font-size: 0.9rem; }
+    .tag-item { display: inline-block; padding: 2px 12px; border: 1px solid var(--border); border-radius: 20px; font-size: 0.85rem; color: var(--text-muted); }
+    .tag-item:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    .post-nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .post-nav a { max-width: 48%; font-size: 0.93rem; }
+
+    .article-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+      transition: box-shadow 0.2s;
+    }
+    .article-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .article-card .card-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
+    .article-card .card-title a { color: var(--text); }
+    .article-card .card-title a:hover { color: var(--accent); text-decoration: none; }
+    .article-card .card-meta { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .article-card .card-excerpt { font-size: 0.93rem; color: #555; }
+
+    .archive-year-title { font-size: 1.5rem; font-weight: 700; margin: 32px 0 16px; }
+    .archive-year-title:first-child { margin-top: 0; }
+    .archive-post-item { display: flex; gap: 16px; padding: 8px 0; align-items: baseline; border-bottom: 1px solid #f0f0f0; }
+    .archive-post-item .archive-date { color: var(--text-muted); font-size: 0.88rem; white-space: nowrap; min-width: 90px; }
+    .archive-post-item .archive-title { font-size: 0.98rem; }
+
+    .page-nav { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
+    .page-nav a, .page-nav span { display: inline-block; padding: 6px 14px; border-radius: 6px; font-size: 0.9rem; }
+    .page-nav a { border: 1px solid var(--border); color: var(--text); }
+    .page-nav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .page-nav .page-number.current { background: var(--accent); color: #fff; }
+
+    .tag-cloud-page { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-cloud-page a { display: inline-block; padding: 4px 14px; border: 1px solid var(--border); border-radius: 20px; font-size: 0.88rem; color: var(--text-muted); }
+    .tag-cloud-page a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .section-header .section-title { margin-bottom: 0; }
+
+    .heatmap-outer { display: flex; }
+    .heatmap-days {
+      display: flex; flex-direction: column; gap: 3px;
+      flex-shrink: 0; margin-right: 4px; padding-top: 22px;
+    }
+    .heatmap-days-spacer { height: 0; }
+    .heatmap-day-label {
+      height: 12px; line-height: 12px;
+      font-size: 0.7rem; color: var(--text-muted);
+      text-align: right; padding-right: 4px;
+    }
+    .heatmap-wrapper { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+    .heatmap-months {
+      position: relative; height: 18px;
+      margin-bottom: 4px;
+      font-size: 0.72rem; color: var(--text-muted);
+    }
+    .heatmap-month-label { position: absolute; top: 0; }
+    .heatmap-grid { display: flex; flex-direction: column; gap: 3px; }
+    .heatmap-row { display: flex; align-items: center; gap: 3px; }
+    .heatmap-cell {
+      width: 12px; height: 12px;
+      border-radius: 2px;
+      background: #ebedf0;
+      flex-shrink: 0;
+    }
+    .heatmap-cell.future { display: none; }
+    .heatmap-cell.l1 { background: #9be9a8; }
+    .heatmap-cell.l2 { background: #40c463; }
+    .heatmap-cell.l3 { background: #30a14e; }
+    .heatmap-legend {
+      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+      margin-top: 8px; font-size: 0.7rem; color: var(--text-muted);
+    }
+
+    .site-footer {
+      text-align: center; padding: 32px 24px;
+      color: var(--text-muted); font-size: 0.83rem;
+      border-top: 1px solid var(--border); margin-top: auto;
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { flex-direction: column; height: auto; padding: 12px 0; gap: 8px; }
+      .nav-links { gap: 16px; }
+      .container { padding: 24px 16px; }
+      .post-title { font-size: 1.4rem; }
+      .archive-post-item { flex-direction: column; gap: 2px; }
+      .archive-post-item .archive-date { min-width: 0; }
+      .heatmap-cell { width: 10px; height: 10px; }
+      .heatmap-row { gap: 2px; }
+      .heatmap-grid { gap: 2px; }
+      .heatmap-months { font-size: 0.6rem; height: 16px; }
+      .heatmap-days { padding-top: 20px; }
+    }
+  </style>
 <meta name="generator" content="Hexo 8.1.2"></head>
-
 <body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">Hexo</a>
-      </h1>
-      
-    </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
-        
-          <a class="main-nav-link" href="/">Home</a>
-        
-          <a class="main-nav-link" href="/archives">Archives</a>
-        
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-name">liyan</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/">首页</a></li>
+          <li><a href="/tags">标签</a></li>
+        </ul>
       </nav>
-      <nav id="sub-nav">
-        
-        
-          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
-        
-        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
-      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-      <div class="outer">
-        <section id="main">
+  <main class="site-main"><div class="container">
   
   
     
     
       
       
-      <section class="archives-wrap">
-        <div class="archive-year-wrap">
-          <a href="/archives/2026" class="archive-year">2026</a>
-        </div>
-        <div class="archives">
+      <h2 class="archive-year-title">2026</h2>
+      <div class="archive-year-posts">
     
-    <article class="archive-article archive-type-post">
-  <div class="archive-article-inner">
-    <header class="archive-article-header">
-      <a href="/2026/05/27/Windows-RDP-%E8%BF%9E%E6%8E%A5-Debian-%E5%9B%BE%E5%BD%A2%E5%8C%96%E6%A1%8C%E9%9D%A2/" class="archive-article-date">
-  <time class="dt-published" datetime="2026-05-27T04:00:00.000Z" itemprop="datePublished">May 27</time>
-</a>
-      
-  
-    <h1 itemprop="name">
-      <a class="archive-article-title" href="/2026/05/27/Windows-RDP-%E8%BF%9E%E6%8E%A5-Debian-%E5%9B%BE%E5%BD%A2%E5%8C%96%E6%A1%8C%E9%9D%A2/">Windows 下使用 RDP 远程连接 Debian 图形化桌面</a>
-    </h1>
-  
-
-    </header>
-  </div>
-</article>
-  
-    
-    
-    <article class="archive-article archive-type-post">
-  <div class="archive-article-inner">
-    <header class="archive-article-header">
-      <a href="/2026/05/27/GTKWave-TCL-%E5%8A%A0%E8%BD%BD%E4%BF%A1%E5%8F%B7%E6%97%B6%E6%89%BE%E4%B8%8D%E5%88%B0%E5%90%AB%E6%9C%89%E6%96%B9%E6%8B%AC%E5%8F%B7%E7%9A%84%E4%BF%A1%E5%8F%B7%E9%97%AE%E9%A2%98/" class="archive-article-date">
-  <time class="dt-published" datetime="2026-05-27T04:00:00.000Z" itemprop="datePublished">May 27</time>
-</a>
-      
-  
-    <h1 itemprop="name">
-      <a class="archive-article-title" href="/2026/05/27/GTKWave-TCL-%E5%8A%A0%E8%BD%BD%E4%BF%A1%E5%8F%B7%E6%97%B6%E6%89%BE%E4%B8%8D%E5%88%B0%E5%90%AB%E6%9C%89%E6%96%B9%E6%8B%AC%E5%8F%B7%E7%9A%84%E4%BF%A1%E5%8F%B7%E9%97%AE%E9%A2%98/">GTKWave 加载 TCL 文件时找不到含有方括号（[]）的信号问题</a>
-    </h1>
-  
-
-    </header>
-  </div>
-</article>
-  
-  
-    </div></section>
-  
-
-
-</section>
-        
-          <aside id="sidebar">
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Categories</h3>
-    <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/Linux/">Linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%B7%A5%E5%85%B7/">工具</a></li></ul>
+    <div class="archive-post-item">
+      <span class="archive-date">05-27</span>
+      <a class="archive-title" href="/2026/05/27/GTKWave-TCL-%E5%8A%A0%E8%BD%BD%E4%BF%A1%E5%8F%B7%E6%97%B6%E6%89%BE%E4%B8%8D%E5%88%B0%E5%90%AB%E6%9C%89%E6%96%B9%E6%8B%AC%E5%8F%B7%E7%9A%84%E4%BF%A1%E5%8F%B7%E9%97%AE%E9%A2%98/">GTKWave 加载 TCL 文件时找不到含有方括号（[]）的信号问题</a>
     </div>
-  </div>
-
-
   
     
-  <div class="widget-wrap">
-    <h3 class="widget-title">Tags</h3>
-    <div class="widget">
-      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/Debian/" rel="tag">Debian</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GTKWave/" rel="tag">GTKWave</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/RDP/" rel="tag">RDP</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/TCL/" rel="tag">TCL</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Windows/" rel="tag">Windows</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/xrdp/" rel="tag">xrdp</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/" rel="tag">正则表达式</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%B0%83%E8%AF%95/" rel="tag">调试</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2/" rel="tag">远程桌面</a></li></ul>
-    </div>
-  </div>
-
-
-  
     
-  <div class="widget-wrap">
-    <h3 class="widget-title">Tag Cloud</h3>
-    <div class="widget tagcloud">
-      <a href="/tags/Debian/" style="font-size: 10px;">Debian</a> <a href="/tags/GTKWave/" style="font-size: 10px;">GTKWave</a> <a href="/tags/RDP/" style="font-size: 10px;">RDP</a> <a href="/tags/TCL/" style="font-size: 10px;">TCL</a> <a href="/tags/Windows/" style="font-size: 10px;">Windows</a> <a href="/tags/xrdp/" style="font-size: 10px;">xrdp</a> <a href="/tags/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/" style="font-size: 10px;">正则表达式</a> <a href="/tags/%E8%B0%83%E8%AF%95/" style="font-size: 10px;">调试</a> <a href="/tags/%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2/" style="font-size: 10px;">远程桌面</a>
+    <div class="archive-post-item">
+      <span class="archive-date">05-27</span>
+      <a class="archive-title" href="/2026/05/27/Windows-RDP-%E8%BF%9E%E6%8E%A5-Debian-%E5%9B%BE%E5%BD%A2%E5%8C%96%E6%A1%8C%E9%9D%A2/">Windows 下使用 RDP 远程连接 Debian 图形化桌面</a>
     </div>
+  
   </div>
 
   
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Archives</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">May 2026</a></li></ul>
-    </div>
-  </div>
+</div>
+</main>
 
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Recent Posts</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2026/05/27/Windows-RDP-%E8%BF%9E%E6%8E%A5-Debian-%E5%9B%BE%E5%BD%A2%E5%8C%96%E6%A1%8C%E9%9D%A2/">Windows 下使用 RDP 远程连接 Debian 图形化桌面</a>
-          </li>
-        
-          <li>
-            <a href="/2026/05/27/GTKWave-TCL-%E5%8A%A0%E8%BD%BD%E4%BF%A1%E5%8F%B7%E6%97%B6%E6%89%BE%E4%B8%8D%E5%88%B0%E5%90%AB%E6%9C%89%E6%96%B9%E6%8B%AC%E5%8F%B7%E7%9A%84%E4%BF%A1%E5%8F%B7%E9%97%AE%E9%A2%98/">GTKWave 加载 TCL 文件时找不到含有方括号（[]）的信号问题</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      
-      &copy; 2026 John Doe<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
-
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
-
-
-<script src="/js/jquery-3.6.4.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
-  </div>
+  <footer class="site-footer">
+    &copy; 2026 liyan.
+  </footer>
 </body>
 </html>
