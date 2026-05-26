@@ -47,8 +47,14 @@
       display: flex; align-items: center; justify-content: space-between;
       height: 56px;
     }
-    .site-name { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .site-name { font-size: 1.15rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
     .site-name:hover { text-decoration: none; color: var(--accent); }
+    .site-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
     .nav-links { display: flex; gap: 24px; list-style: none; }
     .nav-links a { color: var(--text-muted); font-size: 0.93rem; transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
@@ -200,11 +206,16 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="site-name">liyan</a>
+      <a href="/" class="site-name">
+        <img class="site-avatar" src="/images/avatar.jpg" alt="avatar" width="32" height="32">
+        liyan
+      </a>
       <nav>
         <ul class="nav-links">
           <li><a href="/">首页</a></li>
           <li><a href="/tags">标签</a></li>
+          <li><a href="/archives">博客列表</a></li>
+          <li><a href="https://github.com/X2002w" target="_blank">GitHub</a></li>
         </ul>
       </nav>
     </div>

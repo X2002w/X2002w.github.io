@@ -47,8 +47,14 @@
       display: flex; align-items: center; justify-content: space-between;
       height: 56px;
     }
-    .site-name { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .site-name { font-size: 1.15rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
     .site-name:hover { text-decoration: none; color: var(--accent); }
+    .site-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
     .nav-links { display: flex; gap: 24px; list-style: none; }
     .nav-links a { color: var(--text-muted); font-size: 0.93rem; transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
@@ -200,47 +206,24 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="site-name">liyan</a>
+      <a href="/" class="site-name">
+        <img class="site-avatar" src="/images/avatar.jpg" alt="avatar" width="32" height="32">
+        liyan
+      </a>
       <nav>
         <ul class="nav-links">
           <li><a href="/">首页</a></li>
           <li><a href="/tags">标签</a></li>
+          <li><a href="/archives">博客列表</a></li>
+          <li><a href="https://github.com/X2002w" target="_blank">GitHub</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="site-main"><style>
-  .hero {
-    text-align: center;
-    padding: 100px 24px 60px;
-    max-width: 720px;
-    margin: 0 auto;
-  }
-  .hero-avatar {
-    width: 96px; height: 96px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 24px;
-    background: #e0e0e0;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-  }
-  .hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
-  .hero .tagline { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 28px; }
-
-  .hero-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; padding: 10px 24px;
-    border-radius: var(--radius); font-size: 0.95rem; font-weight: 500;
-    transition: all 0.2s; cursor: pointer;
-  }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #0b5ed7; text-decoration: none; color: #fff; }
-  .btn-outline { border: 1px solid var(--border); color: var(--text); }
-  .btn-outline:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
   .section {
-    max-width: 720px; margin: 0 auto; padding: 0 24px 60px;
+    max-width: 720px; margin: 0 auto; padding: 32px 24px 60px;
   }
   .section-title {
     font-size: 1.3rem; font-weight: 700; margin-bottom: 20px;
@@ -258,20 +241,9 @@
   .post-list .post-date { color: var(--text-muted); font-size: 0.85rem; white-space: nowrap; }
 
   @media (max-width: 640px) {
-    .hero { padding: 56px 20px 40px; }
-    .hero h1 { font-size: 1.5rem; }
     .post-list li { flex-direction: column; gap: 2px; }
   }
 </style>
-
-<section class="hero">
-  <img class="hero-avatar" src="/images/avatar.png" alt="avatar" onerror="this.style.display='none'">
-  
-  <div class="hero-links">
-    <a href="/archives" class="btn btn-primary">博客列表</a>
-    <a href="https://github.com/X2002w" target="_blank" class="btn btn-outline">GitHub</a>
-  </div>
-</section>
 
 
 <section class="section">
