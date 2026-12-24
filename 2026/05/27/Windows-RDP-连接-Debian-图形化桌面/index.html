@@ -5,200 +5,485 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="">
   <meta name="author" content="liyan">
+  <meta name="theme-color" content="#fafbfc">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Windows 下使用 RDP 远程连接 Debian 图形化桌面">
   <meta property="og:url" content="https://X2002w.github.io/2026/05/27/Windows-RDP-连接-Debian-图形化桌面/">
   <meta property="og:site_name" content="liyan">
   <title>Windows 下使用 RDP 远程连接 Debian 图形化桌面 - liyan</title>
-  <link rel="shortcut icon" href="/favicon.png">
+  <link rel="icon" type="image/jpeg" href="/images/avatar.jpg">
+  <link rel="shortcut icon" href="/images/avatar.jpg">
   
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #fafafa;
-      --text: #2c2c2c;
-      --text-muted: #888;
-      --accent: #0d6efd;
-      --card-bg: #fff;
-      --border: #e5e5e5;
-      --radius: 10px;
-      --code-bg: #f4f4f5;
+      --bg: #fafbfc;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --text: #20242a;
+      --text-secondary: #4f5864;
+      --text-muted: #7c8693;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.07);
+      --border: #e2e7ed;
+      --border-strong: #cbd3dc;
+      --radius: 2px;
+      --code-bg: #f2f4f7;
+      --grid-line: rgba(32, 36, 42, 0.035);
     }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.8;
+      line-height: 1.78;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .site-header {
-      background: var(--card-bg);
+      background: rgba(250, 251, 252, 0.9);
       border-bottom: 1px solid var(--border);
       padding: 0 24px;
-      position: sticky; top: 0; z-index: 100;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     .header-inner {
-      max-width: 820px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 56px;
+      max-width: 860px;
+      height: 60px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    .site-name { font-size: 1.15rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
-    .site-name:hover { text-decoration: none; color: var(--accent); }
+    .site-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .site-name:hover { color: var(--accent); text-decoration: none; }
     .site-avatar {
-      width: 32px; height: 32px;
-      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
       object-fit: cover;
       flex-shrink: 0;
     }
-    .nav-links { display: flex; gap: 24px; list-style: none; }
-    .nav-links a { color: var(--text-muted); font-size: 0.93rem; transition: color 0.2s; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: color 0.18s ease;
+    }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
 
     .site-main { flex: 1; }
-    .container { max-width: 820px; margin: 0 auto; padding: 40px 24px; }
+    .container,
+    .home-page {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .container { padding: 44px; }
 
-    .post-header { margin-bottom: 32px; }
-    .post-title { font-size: 1.8rem; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
-    .post-meta { color: var(--text-muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .home-page .section { padding: 40px 44px; }
+    .home-page .section + .section { border-top: 1px solid var(--border); }
+    .section-title {
+      margin-bottom: 18px;
+      padding-left: 12px;
+      border-left: 2px solid var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-header .section-title { margin-bottom: 0; }
+    .post-list { list-style: none; }
+    .post-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-list li:first-child { padding-top: 2px; }
+    .post-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .post-list .post-title { color: var(--text); font-size: 1rem; font-weight: 600; }
+    .post-list .post-title:hover { color: var(--accent); text-decoration: none; }
+    .post-list .post-date {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .post-header {
+      margin-bottom: 32px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-title {
+      margin-bottom: 14px;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
     .post-meta a { color: var(--text-muted); }
-    .post-body { font-size: 1rem; }
+    .post-meta a:hover { color: var(--accent); }
+
+    .post-body { color: var(--text-secondary); font-size: 1rem; }
     .post-body h1, .post-body h2, .post-body h3, .post-body h4, .post-body h5, .post-body h6 {
-      margin: 1.6em 0 0.6em; font-weight: 700; line-height: 1.3;
+      margin: 1.65em 0 0.65em;
+      color: var(--text);
+      font-weight: 700;
+      line-height: 1.35;
     }
     .post-body h1 { font-size: 1.6rem; }
-    .post-body h2 { font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .post-body h3 { font-size: 1.15rem; }
-    .post-body p { margin: 0.8em 0; }
-    .post-body ul, .post-body ol { padding-left: 1.5em; margin: 0.6em 0; }
-    .post-body li { margin: 0.3em 0; }
-    .post-body img { max-width: 100%; border-radius: var(--radius); margin: 1em 0; }
-    .post-body blockquote {
-      border-left: 3px solid var(--accent); padding: 8px 16px;
-      margin: 1em 0; color: var(--text-muted); background: #f8f9fa;
-      border-radius: 0 var(--radius) var(--radius) 0;
+    .post-body h2 {
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.32rem;
     }
-    .post-body blockquote p { margin: 0.3em 0; }
+    .post-body h3 { font-size: 1.15rem; }
+    .post-body p { margin: 0.9em 0; }
+    .post-body ul, .post-body ol { margin: 0.7em 0; padding-left: 1.5em; }
+    .post-body li { margin: 0.3em 0; }
+    .post-body strong { color: var(--text); }
+    .post-body img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 1.25em auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .post-body blockquote {
+      margin: 1.25em 0;
+      padding: 12px 18px;
+      border-left: 2px solid var(--accent);
+      background: #f6f8fa;
+      color: var(--text-muted);
+    }
+    .post-body blockquote p { margin: 0.25em 0; }
     .post-body :not(pre) > code {
-      background: var(--code-bg); padding: 2px 6px; border-radius: 4px;
-      font-size: 0.9em; font-family: "Fira Code", "Cascadia Code", Consolas, monospace;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--code-bg);
+      color: var(--text);
+      font-family: "Fira Code", "Cascadia Code", Consolas, monospace;
+      font-size: 0.9em;
     }
     .post-body pre {
-      background: #1e1e2e; color: #cdd6f4;
-      padding: 20px 24px; border-radius: var(--radius);
-      overflow-x: auto; margin: 1em 0; line-height: 1.6;
+      overflow-x: auto;
+      margin: 1.2em 0;
+      padding: 18px 20px;
+      border: 1px solid #323942;
+      border-radius: var(--radius);
+      background: #20252c;
+      color: #e8edf3;
+      line-height: 1.6;
     }
-    .post-body pre code { background: none; padding: 0; color: inherit; font-size: 0.88rem; }
-    .post-body figure.highlight { margin: 1em 0; border-radius: var(--radius); overflow: hidden; background: #1e1e2e; }
+    .post-body pre code {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font-size: 0.88rem;
+    }
+    .post-body figure.highlight {
+      overflow: hidden;
+      margin: 1.2em 0;
+      border: 1px solid #323942;
+      border-radius: var(--radius);
+      background: #20252c;
+    }
     .post-body figure.highlight table { width: 100%; border-collapse: collapse; }
     .post-body figure.highlight .gutter {
-      background: rgba(255,255,255,0.05); color: #6c7086;
-      padding: 20px 12px; text-align: right; user-select: none;
-      width: 1%; vertical-align: top;
+      width: 1%;
+      padding: 18px 12px;
+      background: rgba(255, 255, 255, 0.035);
+      color: #7f8b99;
+      text-align: right;
+      vertical-align: top;
+      user-select: none;
     }
-    .post-body figure.highlight .code { padding: 20px 16px; vertical-align: top; }
-    .post-body figure.highlight pre { margin: 0; padding: 0; background: none; }
-    .post-body table { width: 100%; border-collapse: collapse; margin: 1em 0; }
-    .post-body th, .post-body td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
-    .post-body th { background: #f8f9fa; font-weight: 600; }
-    .post-body hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+    .post-body figure.highlight .code { padding: 18px 16px; vertical-align: top; }
+    .post-body figure.highlight pre { margin: 0; padding: 0; border: 0; background: none; }
+    .post-body table {
+      width: 100%;
+      margin: 1.2em 0;
+      border-collapse: collapse;
+    }
+    .post-body th, .post-body td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .post-body th { background: #f5f7f9; color: var(--text); font-weight: 600; }
+    .post-body hr { margin: 2em 0; border: 0; border-top: 1px solid var(--border); }
 
-    .post-footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); }
-    .post-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .post-tags .tag-label { color: var(--text-muted); font-size: 0.9rem; }
-    .tag-item { display: inline-block; padding: 2px 12px; border: 1px solid var(--border); border-radius: 20px; font-size: 0.85rem; color: var(--text-muted); }
-    .tag-item:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .post-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .post-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .post-tags .tag-label { color: var(--text-muted); font-size: 0.88rem; }
+    .tag-item {
+      display: inline-block;
+      padding: 2px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface-solid);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+    .tag-item:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-    .post-nav { display: flex; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); }
-    .post-nav a { max-width: 48%; font-size: 0.93rem; }
+    .post-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .post-nav a { max-width: 48%; color: var(--text-secondary); font-size: 0.92rem; }
+    .post-nav a:hover { color: var(--accent); text-decoration: none; }
 
     .article-card {
-      background: var(--card-bg); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
-      transition: box-shadow 0.2s;
+      margin: 0;
+      padding: 20px 0;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      background: transparent;
     }
-    .article-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-    .article-card .card-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
+    .article-card:first-of-type { padding-top: 4px; }
+    .article-card:last-of-type { padding-bottom: 0; border-bottom: 0; }
+    .article-card .card-title { margin-bottom: 6px; font-size: 1.12rem; font-weight: 600; }
     .article-card .card-title a { color: var(--text); }
     .article-card .card-title a:hover { color: var(--accent); text-decoration: none; }
-    .article-card .card-meta { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
-    .article-card .card-excerpt { font-size: 0.93rem; color: #555; }
+    .article-card .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+    .article-card .card-meta a { color: var(--text-muted); }
+    .article-card .card-excerpt { color: var(--text-secondary); font-size: 0.94rem; }
 
-    .archive-year-title { font-size: 1.5rem; font-weight: 700; margin: 32px 0 16px; }
+    .archive-year-title {
+      margin: 32px 0 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
     .archive-year-title:first-child { margin-top: 0; }
-    .archive-post-item { display: flex; gap: 16px; padding: 8px 0; align-items: baseline; border-bottom: 1px solid #f0f0f0; }
-    .archive-post-item .archive-date { color: var(--text-muted); font-size: 0.88rem; white-space: nowrap; min-width: 90px; }
-    .archive-post-item .archive-title { font-size: 0.98rem; }
+    .archive-post-item {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .archive-post-item .archive-date {
+      min-width: 52px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .archive-post-item .archive-title { color: var(--text); font-size: 0.97rem; }
+    .archive-post-item .archive-title:hover { color: var(--accent); text-decoration: none; }
 
-    .page-nav { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
-    .page-nav a, .page-nav span { display: inline-block; padding: 6px 14px; border-radius: 6px; font-size: 0.9rem; }
-    .page-nav a { border: 1px solid var(--border); color: var(--text); }
-    .page-nav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .page-nav .page-number.current { background: var(--accent); color: #fff; }
+    .page-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 36px;
+    }
+    .page-nav a, .page-nav span {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+    }
+    .page-nav a {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text-secondary);
+    }
+    .page-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .page-nav .page-number.current { border-color: var(--text); background: var(--text); color: #fff; }
 
     .tag-cloud-page { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag-cloud-page a { display: inline-block; padding: 4px 14px; border: 1px solid var(--border); border-radius: 20px; font-size: 0.88rem; color: var(--text-muted); }
-    .tag-cloud-page a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
-    .section-header .section-title { margin-bottom: 0; }
+    .tag-cloud-page a {
+      display: inline-block;
+      padding: 4px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+    }
+    .tag-cloud-page a:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
 
     .heatmap-outer { display: flex; }
     .heatmap-days {
-      display: flex; flex-direction: column; gap: 3px;
-      flex-shrink: 0; margin-right: 4px; padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      gap: 3px;
+      margin-right: 4px;
+      padding-top: 22px;
     }
     .heatmap-days-spacer { height: 0; }
     .heatmap-day-label {
-      height: 12px; line-height: 12px;
-      font-size: 0.7rem; color: var(--text-muted);
-      text-align: right; padding-right: 4px;
+      height: 12px;
+      padding-right: 4px;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      line-height: 12px;
+      text-align: right;
     }
-    .heatmap-wrapper { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+    .heatmap-wrapper {
+      position: relative;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #c7d0da transparent;
+    }
+    .heatmap-wrapper::-webkit-scrollbar { height: 8px; }
+    .heatmap-wrapper::-webkit-scrollbar-track { background: transparent; }
+    .heatmap-wrapper::-webkit-scrollbar-thumb { background: #c7d0da; border-radius: 0; }
+    .heatmap-wrapper::-webkit-scrollbar-thumb:hover { background: #8f9daa; }
     .heatmap-months {
-      position: relative; height: 18px;
+      position: relative;
+      height: 18px;
       margin-bottom: 4px;
-      font-size: 0.72rem; color: var(--text-muted);
+      color: var(--text-muted);
+      font-size: 0.72rem;
     }
     .heatmap-month-label { position: absolute; top: 0; }
     .heatmap-grid { display: flex; flex-direction: column; gap: 3px; }
     .heatmap-row { display: flex; align-items: center; gap: 3px; }
     .heatmap-cell {
-      width: 12px; height: 12px;
-      border-radius: 2px;
-      background: #ebedf0;
+      width: 12px;
+      height: 12px;
+      border: 1px solid #d8e0e8;
+      border-radius: 1px;
+      background: #ebeff3;
       flex-shrink: 0;
     }
     .heatmap-cell.future { display: none; }
-    .heatmap-cell.l1 { background: #9be9a8; }
-    .heatmap-cell.l2 { background: #40c463; }
-    .heatmap-cell.l3 { background: #30a14e; }
+    .heatmap-cell.l1 { border-color: #aebbc8; background: #b9c4cf; }
+    .heatmap-cell.l2 { border-color: #68788a; background: #748394; }
+    .heatmap-cell.l3 { border-color: #202e3d; background: #263445; }
     .heatmap-legend {
-      display: flex; align-items: center; justify-content: flex-end; gap: 4px;
-      margin-top: 8px; font-size: 0.7rem; color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.7rem;
     }
 
     .site-footer {
-      text-align: center; padding: 32px 24px;
-      color: var(--text-muted); font-size: 0.83rem;
-      border-top: 1px solid var(--border); margin-top: auto;
+      margin-top: auto;
+      padding: 26px 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(250, 251, 252, 0.88);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-align: center;
     }
 
-    @media (max-width: 640px) {
-      .header-inner { flex-direction: column; height: auto; padding: 12px 0; gap: 8px; }
+    @media (max-width: 680px) {
+      body { background-size: 32px 32px; }
+      .site-header { padding: 0 16px; }
+      .header-inner {
+        flex-direction: column;
+        height: auto;
+        min-height: 60px;
+        padding: 12px 0;
+        gap: 8px;
+      }
       .nav-links { gap: 16px; }
-      .container { padding: 24px 16px; }
-      .post-title { font-size: 1.4rem; }
-      .archive-post-item { flex-direction: column; gap: 2px; }
-      .archive-post-item .archive-date { min-width: 0; }
+      .container,
+      .home-page { border-left: 0; border-right: 0; }
+      .container,
+      .home-page .section { padding: 30px 20px; }
+      .post-title { font-size: 1.55rem; }
+      .post-list li { flex-direction: column; gap: 2px; }
+      .article-card:first-of-type { padding-top: 14px; }
+      .post-nav { flex-direction: column; gap: 10px; }
+      .post-nav a { max-width: none; }
+      .archive-post-item { gap: 14px; }
       .heatmap-cell { width: 10px; height: 10px; }
-      .heatmap-row { gap: 2px; }
-      .heatmap-grid { gap: 2px; }
-      .heatmap-months { font-size: 0.6rem; height: 16px; }
+      .heatmap-row, .heatmap-grid { gap: 2px; }
+      .heatmap-months { height: 16px; font-size: 0.6rem; }
       .heatmap-days { padding-top: 20px; }
     }
   </style>
@@ -207,7 +492,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="site-name">
-        <img class="site-avatar" src="/images/avatar.jpg" alt="avatar" width="32" height="32">
+        <img class="site-avatar" src="/images/avatar.jpg" alt="avatar" width="28" height="28">
         liyan
       </a>
       <nav>
@@ -319,9 +604,16 @@
 <blockquote>
 <p>注意：每个需要使用 RDP 登录的用户都需要在其家目录下执行此命令。</p>
 </blockquote>
-<h3 id="2-2-修复-startwm-sh-防止黑屏-闪退"><a href="#2-2-修复-startwm-sh-防止黑屏-闪退" class="headerlink" title="2.2 修复 startwm.sh 防止黑屏&#x2F;闪退"></a>2.2 修复 startwm.sh 防止黑屏&#x2F;闪退</h3><p>编辑 <code>/etc/xrdp/startwm.sh</code>，在 <code>exit 0</code> 之前插入启动 XFCE 的命令：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 先备份</span></span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">cp</span> /etc/xrdp/startwm.sh /etc/xrdp/startwm.sh.bak</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 exit 0 前插入以下内容</span></span><br><span class="line"><span class="built_in">sudo</span> sed -i <span class="string">&#x27;/^exit 0$/i\</span></span><br><span class="line"><span class="string"># Start XFCE4 session for xrdp\</span></span><br><span class="line"><span class="string">unset DBUS_SESSION_BUS_ADDRESS\</span></span><br><span class="line"><span class="string">unset XDG_RUNTIME_DIR\</span></span><br><span class="line"><span class="string">test -x /usr/bin/startxfce4 &amp;&amp; exec /usr/bin/startxfce4\</span></span><br><span class="line"><span class="string">&#x27;</span> /etc/xrdp/startwm.sh</span><br></pre></td></tr></table></figure>
+<h3 id="2-2-修复-startwm-sh-防止黑屏-闪退"><a href="#2-2-修复-startwm-sh-防止黑屏-闪退" class="headerlink" title="2.2 修复 startwm.sh 防止黑屏&#x2F;闪退"></a>2.2 修复 startwm.sh 防止黑屏&#x2F;闪退</h3><p>xrdp 连接后启动桌面环境的逻辑由 <code>/etc/xrdp/startwm.sh</code> 控制。常见黑屏的一个原因是该脚本中残留的 <code>DBUS_SESSION_BUS_ADDRESS</code> &#x2F; <code>XDG_RUNTIME_DIR</code> 等环境变量指向了本地会话的资源，导致新起的 X 会话拿不到正确的总线地址。</p>
+<p>先备份，再在脚本<strong>开头</strong>（环境变量区）插入清理命令。注意：不要假设脚本末尾有 <code>exit 0</code> 行——不同版本包带的 <code>startwm.sh</code> 结尾并不一致，用 <code>sed</code> 匹配 <code>^exit 0$</code> 在很多版本上会<strong>静默不插入</strong>，导致修复形同虚设。改用”在开头插入”更稳妥：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 先备份</span></span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">cp</span> /etc/xrdp/startwm.sh /etc/xrdp/startwm.sh.bak</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在脚本开头（第一行 shebang 之后）插入环境清理</span></span><br><span class="line"><span class="built_in">sudo</span> sed -i <span class="string">&#x27;1a\</span></span><br><span class="line"><span class="string">\</span></span><br><span class="line"><span class="string"># Clean up leftover session env to avoid xrdp black screen\</span></span><br><span class="line"><span class="string">unset DBUS_SESSION_BUS_ADDRESS\</span></span><br><span class="line"><span class="string">unset XDG_RUNTIME_DIR&#x27;</span> /etc/xrdp/startwm.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 确认桌面启动逻辑存在：脚本应能在末尾调用到 startxfce4</span></span><br><span class="line"><span class="built_in">tail</span> -n 15 /etc/xrdp/startwm.sh</span><br></pre></td></tr></table></figure>
 
+<blockquote>
+<p>如果 <code>tail</code> 输出里<strong>没有</strong>调用 <code>startxfce4</code>（或 <code>dbus-launch</code>&#x2F;<code>sesman</code> 之后没有启动窗口管理器），可在脚本末尾追加一行 <code>exec startxfce4</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&#x27;exec startxfce4&#x27;</span> | <span class="built_in">sudo</span> <span class="built_in">tee</span> -a /etc/xrdp/startwm.sh</span><br></pre></td></tr></table></figure>
+
+<p>一般情况下，配合 2.1 节的 <code>~/.xsession</code>，xrdp 会自动调用 <code>startxfce4</code>，无需手动追加。</p>
+</blockquote>
 <h3 id="2-3-创建专用于远程桌面的用户（解决登录即闪退）"><a href="#2-3-创建专用于远程桌面的用户（解决登录即闪退）" class="headerlink" title="2.3 创建专用于远程桌面的用户（解决登录即闪退）"></a>2.3 创建专用于远程桌面的用户（解决登录即闪退）</h3><p><strong>问题现象：</strong> RDP 连接后输入凭据，点击登录立即闪退，回到连接界面。</p>
 <p><strong>原因：</strong> 该用户可能已经在 Debian 本地登录了桌面环境，同一个用户不能同时拥有两个图形化桌面会话。</p>
 <p><strong>解决方法：</strong> 创建一个专门用于 RDP 远程连接的用户，与本地登录用户隔离开。</p>
@@ -335,9 +627,19 @@
 <p>检查服务状态：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> systemctl status xrdp</span><br><span class="line"><span class="built_in">sudo</span> ss -tlnp | grep 3389</span><br></pre></td></tr></table></figure>
 
-<h3 id="2-6-配置剪贴板共享"><a href="#2-6-配置剪贴板共享" class="headerlink" title="2.6 配置剪贴板共享"></a>2.6 配置剪贴板共享</h3><p><code>autocutsel</code> 已在第一步安装，现在添加自启动配置：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/.config/autostart</span><br><span class="line"><span class="built_in">cat</span> &gt; ~/.config/autostart/autocutsel.desktop &lt;&lt; <span class="string">&#x27;EOF&#x27;</span></span><br><span class="line">[Desktop Entry]</span><br><span class="line">Type=Application</span><br><span class="line">Name=autocutsel</span><br><span class="line">Exec=autocutsel -fork</span><br><span class="line">X-GNOME-Autostart-enabled=<span class="literal">true</span></span><br><span class="line">EOF</span><br></pre></td></tr></table></figure>
+<h3 id="2-6-配置剪贴板共享"><a href="#2-6-配置剪贴板共享" class="headerlink" title="2.6 配置剪贴板共享"></a>2.6 配置剪贴板共享</h3><p><code>autocutsel</code> 已在第一步安装。X11 下有两个互相独立的选区：<strong>CLIPBOARD</strong>（Ctrl+C &#x2F; Ctrl+V 使用的剪贴板）和 <strong>PRIMARY</strong>（鼠标选中即复制、中键粘贴）。要实现 Windows 与 Debian 之间的<strong>双向、完整</strong>剪贴板同步，需要分别启动两个 <code>autocutsel</code> 实例各管一个选区，并且都加上 <code>-fork</code> 让其在后台运行。</p>
+<p>为需要 RDP 登录的用户创建自启动配置（以第二步 2.3 创建的 <code>rdpuser</code> 为例；若你用其他账户登录，请替换家目录路径）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 切换到目标用户执行，确保文件属主正确</span></span><br><span class="line"><span class="built_in">sudo</span> -u rdpuser bash -c <span class="string">&#x27;</span></span><br><span class="line"><span class="string">mkdir -p ~/.config/autostart</span></span><br><span class="line"><span class="string">cat &gt; ~/.config/autostart/autocutsel-clipboard.desktop &lt;&lt; &quot;EOF&quot;</span></span><br><span class="line"><span class="string">[Desktop Entry]</span></span><br><span class="line"><span class="string">Type=Application</span></span><br><span class="line"><span class="string">Name=autocutsel (CLIPBOARD)</span></span><br><span class="line"><span class="string">Exec=autocutsel -fork</span></span><br><span class="line"><span class="string">X-GNOME-Autostart-enabled=true</span></span><br><span class="line"><span class="string">EOF</span></span><br><span class="line"><span class="string">cat &gt; ~/.config/autostart/autocutsel-primary.desktop &lt;&lt; &quot;EOF&quot;</span></span><br><span class="line"><span class="string">[Desktop Entry]</span></span><br><span class="line"><span class="string">Type=Application</span></span><br><span class="line"><span class="string">Name=autocutsel (PRIMARY)</span></span><br><span class="line"><span class="string">Exec=autocutsel -selection PRIMARY -fork</span></span><br><span class="line"><span class="string">X-GNOME-Autostart-enabled=true</span></span><br><span class="line"><span class="string">EOF</span></span><br><span class="line"><span class="string">&#x27;</span></span><br></pre></td></tr></table></figure>
 
+<blockquote>
+<p><strong>说明</strong>：</p>
+<ul>
+<li>第一个实例不加 <code>-selection</code> 参数，默认管理 <strong>CLIPBOARD</strong> 选区；</li>
+<li>第二个实例加 <code>-selection PRIMARY</code>，管理 <strong>PRIMARY</strong> 选区；</li>
+<li>只启动一个的话，常出现”在 Windows 复制、Debian 里能中键粘贴但 Ctrl+V 粘贴不出来”的半同步现象，原因是另一个选区没人管。</li>
+<li>XFCE 会在登录时自动执行 <code>~/.config/autostart/</code> 下的 <code>.desktop</code> 文件，无需手动 <code>systemctl</code>。</li>
+</ul>
+</blockquote>
 <h2 id="第三步：从-Windows-连接"><a href="#第三步：从-Windows-连接" class="headerlink" title="第三步：从 Windows 连接"></a>第三步：从 Windows 连接</h2><h3 id="3-1-使用远程桌面连接（mstsc）"><a href="#3-1-使用远程桌面连接（mstsc）" class="headerlink" title="3.1 使用远程桌面连接（mstsc）"></a>3.1 使用远程桌面连接（mstsc）</h3><p>按下 <code>Win + R</code>，输入 <code>mstsc</code> 并回车，打开远程桌面连接。</p>
 <p>在”计算机”一栏填入 Debian 服务器的 IP 地址，点击”连接”：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">计算机: 192.168.1.100</span><br><span class="line">用户名: your_username</span><br></pre></td></tr></table></figure>
@@ -363,7 +665,7 @@
 <h3 id="Q2-认证成功但一直黑屏"><a href="#Q2-认证成功但一直黑屏" class="headerlink" title="Q2: 认证成功但一直黑屏"></a>Q2: 认证成功但一直黑屏</h3><p><strong>常见原因有三：</strong></p>
 <ol>
 <li><strong>显示管理器不兼容</strong>：Debian 默认的 gdm3 与 xrdp 配合容易黑屏。换成 lightdm 即可解决（第一步已安装并启用）。</li>
-<li><strong><code>startwm.sh</code> 中桌面启动命令未正确执行</strong>：按第二步 2.2 中的方法修改 <code>/etc/xrdp/startwm.sh</code>，确保在 <code>exit 0</code> 之前调用了 <code>startxfce4</code>。</li>
+<li><strong><code>startwm.sh</code> 中环境变量未清理</strong>：按第二步 2.2 中的方法修改 <code>/etc/xrdp/startwm.sh</code>，在脚本开头 <code>unset</code> 掉 <code>DBUS_SESSION_BUS_ADDRESS</code> 和 <code>XDG_RUNTIME_DIR</code>，并确认脚本能调用到 <code>startxfce4</code>。</li>
 <li><strong>用户未配置 <code>~/.xsession</code></strong>：确认对应用户已执行 <code>echo &quot;startxfce4&quot; &gt; ~/.xsession</code>。</li>
 </ol>
 <h3 id="Q3-多用户同时连接"><a href="#Q3-多用户同时连接" class="headerlink" title="Q3: 多用户同时连接"></a>Q3: 多用户同时连接</h3><p>xrdp 原生支持多用户并发，每个用户登录后会拥有独立的桌面会话，互不影响。如需远程多人同时使用，在 Debian 端为每位用户创建独立账户即可。</p>
@@ -380,7 +682,7 @@
 <p>这套方案的核心优势在于 <strong>RDP 是 Windows 原生协议</strong>——无需在客户端安装任何第三方软件，开箱即用，安全省心。其余优势包括：</p>
 <ul>
 <li><strong>性能优异</strong>：RDP 协议对带宽要求低，操作流畅</li>
-<li><strong>多用户支持</strong>：多人可同时连接，同一用户也可多终端登录，互不干扰</li>
+<li><strong>多用户支持</strong>：xrdp 原生支持多用户并发，每位用户登录后拥有独立桌面会话，互不影响。注意同一用户不能同时拥有多个图形化会话（参见 Q3），需多终端并发登录的场景请为每个终端创建独立账户</li>
 <li><strong>稳定可靠</strong>：xrdp + lightdm + XFCE 组合经过大量生产环境验证，兼容性最佳</li>
 </ul>
 <p>如果你在使用过程中遇到问题，欢迎在评论区留言交流。</p>
@@ -408,7 +710,7 @@
 
   
   <nav class="post-nav">
-    <span></span>
+    <a href="/2026/07/24/openkylin%E8%B5%B6%E5%BF%AB%E6%9B%B4%E6%96%B0%E8%BD%AF%E4%BB%B6%E6%BA%90LLVM%E7%89%88%E6%9C%AC%E5%88%B019+/">&laquo; Openkylin 赶快更新软件软件源版本</a>
     <a href="/2026/05/27/GTKWave-TCL-%E5%8A%A0%E8%BD%BD%E4%BF%A1%E5%8F%B7%E6%97%B6%E6%89%BE%E4%B8%8D%E5%88%B0%E5%90%AB%E6%9C%89%E6%96%B9%E6%8B%AC%E5%8F%B7%E7%9A%84%E4%BF%A1%E5%8F%B7%E9%97%AE%E9%A2%98/">GTKWave 加载 TCL 文件时找不到含有方括号（[]）的信号问题 &raquo;</a>
   </nav>
   
